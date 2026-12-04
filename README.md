@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AcademicOps — Student Performance & Operations Intelligence Dashboard
 
-## Getting Started
+Enterprise academic operations dashboard built with Next.js (App Router), TypeScript (strict), Tailwind CSS, Recharts, TanStack Table, TanStack Query, and Zod, backed by the live Brocamp Tool API (`https://api.brototype.com/tool/api`).
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Executive Operations Overview (`/`)**: 9 clickable KPI cards, rule-based **Students Requiring Attention** table, Performance Distribution, PAP vs Upfront comparison, Monthly Trends, Status Distribution, Examination Analytics, and Attendance Analytics.
+- **Student Management (`/students`)**: High-performance TanStack Table with global search, combined multi-filters, sorting, pagination, column visibility, and drill-down to individual student profiles.
+- **Individual Student Dashboard (`/students/[id]`)**: Complete profile, exam/review outcomes, chronological activity timeline, and attention indicators with explicit explanations.
+- **Hold Monitoring (`/holds`) & Break Monitoring (`/breaks`)**: Separate operational tracking for held students (duration distribution, extended holds) and break students (start/expected/actual return dates, overdue alerts).
+- **Exams & Reviews (`/academics`)**: Examination pass/fail analytics, course-wise comparison, review history, and live attendance/leave requests.
+- **Report Generation (`/reports`)**: 9 configurable report types with live preview and full-dataset exports to **PDF**, **Excel (XLSX)**, and **CSV**.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Configure `.env.local` (never commit `.env.local`):
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in `API_BASE_URL`, `API_TOKEN`, `API_USERNAME`, `API_PASSWORD`, and `API_TIMEOUT`.
+3. Run development server:
+   ```bash
+   npm run dev
+   ```
+   *(In sandboxed environments where Turbopack child-process loopback is restricted, run `npx next dev --webpack`.)*
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Verification Commands
 
-## Learn More
+- `npm run typecheck` — TypeScript strict check
+- `npm run lint` — ESLint
+- `npm test` — Vitest unit & integration suite
+- `npx next build --webpack` — Production build
 
-To learn more about Next.js, take a look at the following resources:
+## Documentation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [API Mapping](docs/API_MAPPING.md)
+- [Business Calculations](docs/BUSINESS_CALCULATIONS.md)
